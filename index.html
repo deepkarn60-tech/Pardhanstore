@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pardhan Store</title>
+<style>
+:root{--red:#ff2d37;--ink:#000;--bg:#0c0c0c;--card:#161616;--line:#2a2a2a;--paper:#f5f5f5;--mute:#9a9a9a;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--paper);font:16px/1.5 "Space Grotesk","Segoe UI",system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:"Archivo Black","Arial Black",Impact,sans-serif;font-weight:900;letter-spacing:-.02em;line-height:1.05;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;gap:10px;padding:10px 16px;background:rgba(12,12,12,.92);backdrop-filter:blur(8px);border-bottom:2px solid var(--red)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+.brand{display:flex;align-items:center;gap:8px;cursor:pointer;margin-right:auto;font-family:"Archivo Black","Arial Black",sans-serif;font-size:18px}
+.brand svg{width:34px;height:34px}
+nav{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.btn{border:2px solid var(--paper);background:transparent;padding:8px 14px;border-radius:999px;cursor:pointer;font-weight:700;text-decoration:none;display:inline-block;transition:transform .15s,background .15s,color .15s}
+.btn:hover{background:var(--paper);color:var(--ink);transform:translateY(-2px)}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn.red:hover{background:#fff;color:var(--red);border-color:#fff}
+.btn.sm{padding:4px 10px;font-size:13px}
+main{max-width:1100px;margin:0 auto;padding:0 16px 60px}
+.view{animation:in .35s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero{position:relative;background:var(--red);color:var(--paper);border-radius:28px;margin-top:16px;padding:28px 22px;overflow:hidden;min-height:340px;display:flex;flex-direction:column;justify-content:flex-end}
+.hero h1{font-size:clamp(34px,9vw,72px);max-width:11ch;color:var(--paper);text-shadow:4px 4px 0 var(--ink);position:relative;z-index:2}
+.hero p{max-width:34ch;margin:12px 0 0;font-weight:600;position:relative;z-index:2}
+.hero .big{position:absolute;right:-60px;top:-30px;width:min(70vw,380px);animation:spin 28s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero .big:hover{animation-duration:3s}
+.tape{margin:22px -16px;background:var(--paper);color:var(--ink);overflow:hidden;white-space:nowrap;border-block:3px solid var(--ink)}
+.tape div{display:inline-block;padding:8px 0;font-family:"Archivo Black","Arial Black",sans-serif;animation:tape 22s linear infinite}
+@keyframes tape{to{transform:translateX(-50%)}}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+.bar input,.bar select,.f input,.f select,.f textarea{width:100%;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px}
+.bar input{flex:1 1 220px;width:auto}.bar select{width:auto}
+input:focus,select:focus,textarea:focus{border-color:var(--red);outline:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:12px;cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s}
+.card:hover{transform:translate(-4px,-4px) rotate(-1deg);border-color:var(--red);box-shadow:6px 6px 0 var(--red)}
+.card img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;background:var(--ink);display:block}
+.card h3{font-size:16px;margin:10px 0 4px}
+.meta{color:var(--mute);font-size:13px}
+.tag{display:inline-block;background:var(--red);color:#fff;border-radius:999px;padding:1px 10px;font-size:12px;font-weight:700}
+.empty{border:3px dashed var(--line);border-radius:22px;padding:40px 20px;text-align:center;color:var(--mute)}
+.gh{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:22px 0}
+.gh img{width:110px;height:110px;border-radius:26px;object-fit:cover;border:3px solid var(--red)}
+.gh h1{font-size:clamp(26px,6vw,44px)}
+.shots{display:flex;gap:12px;overflow-x:auto;padding-bottom:10px;scroll-snap-type:x mandatory}
+.shots img{height:300px;border-radius:16px;scroll-snap-align:start;border:2px solid var(--line)}
+.sec{margin-top:30px}.sec h2{font-size:24px;margin-bottom:12px}
+.cm{background:var(--card);border-left:4px solid var(--red);border-radius:12px;padding:10px 14px;margin-bottom:10px;animation:in .3s}
+.cm b{color:var(--red)}
+.f{display:grid;gap:12px;max-width:560px}
+.f label{font-weight:700;font-size:14px;display:grid;gap:5px}
+.f input[type=file]{padding:10px}
+.auth{max-width:420px;margin:36px auto;background:var(--card);border:2px solid var(--line);border-radius:24px;padding:24px;box-shadow:8px 8px 0 var(--red)}
+.auth h2{font-size:28px;margin-bottom:16px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}
+.tabs .btn.on{background:var(--red);border-color:var(--red);color:#fff}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-bottom:8px}
+.stat{background:var(--paper);color:var(--ink);border-radius:18px;padding:14px}
+.stat b{display:block;font-family:"Archivo Black","Arial Black",sans-serif;font-size:32px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:420px}
+td,th{text-align:left;padding:10px;border-bottom:1px solid var(--line)}
+th{color:var(--mute);font-weight:600;font-size:13px}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap}.thumbs img{width:60px;height:60px;object-fit:cover;border-radius:10px}
+.row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.row img{width:48px;height:48px;border-radius:12px;object-fit:cover}.row span{margin-right:auto}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,120px);background:var(--paper);color:var(--ink);padding:10px 18px;border-radius:999px;font-weight:700;transition:transform .3s;z-index:50}
+#toast.on{transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand" id="brand" role="link" tabindex="0"></div>
+  <nav id="nav"></nav>
+</header>
+<main id="app"></main>
+<div id="toast" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const CATS=["Action","Racing","Puzzle","Arcade","Sports","Simulation","Casual","Other"];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let me=null,view={n:"home"},tab="add",q="",cat="";
+function logo(){const arms=[0,45,90,135].map(a=>`<rect x="-15" y="-78" width="30" height="156" rx="4" transform="rotate(${a})"/>`).join("");
+return `<svg viewBox="0 0 200 200" aria-hidden="true"><g transform="translate(112,112)" fill="#000" stroke="#000" stroke-width="22" stroke-linejoin="round">${arms}<circle r="34"/></g><g transform="translate(100,100)"><g fill="#000" stroke="#000" stroke-width="22" stroke-linejoin="round">${arms}<circle r="34"/></g><g fill="#f5f5f5">${arms}<circle r="34"/></g><path d="M-34 0Q0-36 34 0Q0 36-34 0Z" fill="#000"/><ellipse rx="9" ry="14" fill="#f5f5f5" transform="rotate(14)"/></g></svg>`}
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),2400)}
+function go(n,id){view={n,id};R();scrollTo(0,0)}
+function shrink(file,max){return new Promise(r=>{const fr=new FileReader;fr.onload=()=>{const i=new Image;i.onload=()=>{const s=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=i.width*s;c.height=i.height*s;c.getContext("2d").drawImage(i,0,0,c.width,c.height);r(c.toDataURL("image/jpeg",.72))};i.onerror=()=>r(null);i.src=fr.result};fr.onerror=()=>r(null);fr.readAsDataURL(file)})}
+function nav(){
+  $("#brand").innerHTML=logo()+"<span>Pardhan Store</span>";
+  let h=`<button class="btn sm" onclick="go('home')">Home</button>`;
+  if(me&&me.admin)h+=`<button class="btn sm red" onclick="go('admin')">Admin</button>`;
+  if(me)h+=`<span class="meta">${esc(me.name)}</span><button class="btn sm" onclick="out()">Logout</button>`;
+  else h+=`<button class="btn sm red" onclick="go('auth')">Login / Register</button>`;
+  $("#nav").innerHTML=h;
+}
+$("#brand").onclick=()=>go("home");
+$("#brand").onkeydown=e=>{if(e.key==="Enter")go("home")};
+function card(g){return `<div class="card" tabindex="0" onclick="go('game','${g.id}')" onkeydown="if(event.key==='Enter')go('game','${g.id}')"><img src="${esc(g.logo)}" alt="${esc(g.title)}"><h3>${esc(g.title)}</h3><span class="tag">${esc(g.cat)}</span> <span class="meta">${g.dl||0} downloads</span></div>`}
+function home(){
+  const gs=get("games").filter(g=>(!q||g.title.toLowerCase().includes(q.toLowerCase()))&&(!cat||g.cat===cat));
+  const word="NEW GAMES &nbsp;✱&nbsp; FREE DOWNLOAD &nbsp;✱&nbsp; PLAY NOW &nbsp;✱&nbsp; ";
+  return `<div class="view"><section class="hero"><div class="big">${logo()}</div><h1>Your new game hub</h1><p>Find the games you love, download them and tell everyone what you think in the comments.</p></section>
+  <div class="tape"><div>${word.repeat(8)}</div></div>
+  <div class="bar"><input id="q" placeholder="Search games by name" value="${esc(q)}" aria-label="Search"><select id="cat" aria-label="Category"><option value="">All categories</option>${CATS.map(c=>`<option${c===cat?" selected":""}>${c}</option>`).join("")}</select></div>
+  ${gs.length?`<div class="grid">${gs.map(card).join("")}</div>`:`<div class="empty"><h2>No games yet</h2><p>${me&&me.admin?"Add the first game from the admin panel.":"New games are coming soon."}</p></div>`}</div>`}
+function game(){
+  const g=get("games").find(x=>x.id===view.id);if(!g)return `<div class="empty">Game not found.</div>`;
+  const cs=get("comments").filter(c=>c.gid===g.id).reverse();
+  return `<div class="view"><div class="gh"><img src="${esc(g.logo)}" alt=""><div><h1>${esc(g.title)}</h1><p class="meta"><span class="tag">${esc(g.cat)}</span> v${esc(g.ver||"1.0")} &nbsp;${esc(g.size||"")} &nbsp;${g.dl||0} downloads</p>
+  ${/^https:\/\//.test(g.link||"")?`<a class="btn red" href="${esc(g.link)}" target="_blank" rel="noopener" onclick="count('${g.id}')">Download</a>`:`<span class="meta">No download link yet</span>`}</div></div>
+  ${g.shots&&g.shots.length?`<div class="shots">${g.shots.map(s=>`<img src="${esc(s)}" alt="Screenshot">`).join("")}</div>`:""}
+  <div class="sec"><h2>About this game</h2><p style="white-space:pre-wrap;max-width:70ch">${esc(g.desc)}</p></div>
+  <div class="sec"><h2>Comments (${cs.length})</h2>
+  ${me?`<div class="f" style="margin-bottom:16px"><textarea id="ct" rows="3" maxlength="400" placeholder="Write your idea or feedback"></textarea><button class="btn red" onclick="addC('${g.id}')">Post comment</button></div>`:`<p><button class="btn red" onclick="go('auth')">Log in</button> to leave a comment.</p>`}
+  ${cs.length?cs.map(c=>`<div class="cm"><b>${esc(c.by)}</b> <span class="meta">${new Date(c.t).toLocaleDateString()}</span>${me&&me.admin?` <button class="btn sm" onclick="delC('${c.id}')">Delete</button>`:""}<div>${esc(c.text)}</div></div>`).join(""):`<div class="empty">Be the first to comment.</div>`}</div></div>`}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+let mode="login";
+function auth(){return `<div class="view auth"><h2>${mode==="login"?"Login":"Register"}</h2><div class="f"><label>Username<input id="u" autocomplete="username"></label><label>Password<input id="p" type="password" autocomplete="current-password"></label>
+  <button class="btn red" onclick="doAuth()">${mode==="login"?"Log in":"Create account"}</button>
+  <button class="btn sm" onclick="mode=mode==='login'?'reg':'login';R()">${mode==="login"?"Create a new account":"Already have an account? Log in"}</button></div></div>`}
+function admin(){
+  if(!me||!me.admin)return `<div class="empty">Admins only. <button class="btn red" onclick="go('auth')">Login</button></div>`;
+  const gs=get("games"),us=get("users"),cs=get("comments");
+  let body="";
+  if(tab==="add")body=`<div class="f"><label>Game name<input id="gt" maxlength="60"></label>
+  <label>Category<select id="gc">${CATS.map(c=>`<option>${c}</option>`).join("")}</select></label>
+  <label>Version<input id="gv" placeholder="1.0"></label><label>Size<input id="gs" placeholder="120 MB"></label>
+  <label>Download link (https://...)<input id="gl" inputmode="url" placeholder="https://"></label>
+  <label>Description<textarea id="gd" rows="5"></textarea></label>
+  <label>Game logo<input id="gi" type="file" accept="image/*"></label>
+  <label>Screenshots (select several)<input id="gh" type="file" accept="image/*" multiple></label>
+  <button class="btn red" id="sv" onclick="addG()">Upload game</button></div>`;
+  if(tab==="games")body=gs.length?gs.map(g=>`<div class="row"><img src="${esc(g.logo)}" alt=""><span>${esc(g.title)}<br><small class="meta">${g.dl||0} downloads</small></span><button class="btn sm" onclick="delG('${g.id}',this)">Delete</button></div>`).join(""):`<div class="empty">No games.</div>`;
+  if(tab==="users")body=`<div class="tw"><table><tr><th>Username</th><th>Joined</th><th>Comments</th><th></th></tr>${us.map(u=>`<tr><td>${esc(u.name)}</td><td>${new Date(u.t).toLocaleDateString()}</td><td>${cs.filter(c=>c.by===u.name).length}</td><td><button class="btn sm" onclick="delU('${u.id}',this)">Remove</button></td></tr>`).join("")||`<tr><td colspan="4" class="meta">No users registered yet.</td></tr>`}</table></div>`;
+  if(tab==="cm")body=cs.length?[...cs].reverse().map(c=>{const g=gs.find(x=>x.id===c.gid);return `<div class="cm"><b>${esc(c.by)}</b> <span class="meta">on ${esc(g?g.title:"deleted game")}</span> <button class="btn sm" onclick="delC('${c.id}')">Delete</button><div>${esc(c.text)}</div></div>`}).join(""):`<div class="empty">No comments.</div>`;
+  const T=[["add","Add game"],["games","Games"],["users","Users"],["cm","Comments"]];
+  return `<div class="view sec"><h2>Admin panel</h2><div class="stats" style="margin-top:14px"><div class="stat"><b>${gs.length}</b>Games</div><div class="stat"><b>${us.length}</b>Users</div><div class="stat"><b>${cs.length}</b>Comments</div><div class="stat"><b>${gs.reduce((a,g)=>a+(g.dl||0),0)}</b>Downloads</div></div>
+  <div class="tabs">${T.map(t=>`<button class="btn sm${tab===t[0]?" on":""}" onclick="tab='${t[0]}';R()">${t[1]}</button>`).join("")}</div>${body}</div>`}
+let pend=null;
+function sure(k,b){if(pend===k){pend=null;return true}pend=k;const t=b.textContent;b.textContent="Sure?";setTimeout(()=>{if(pend===k){pend=null;b.textContent=t}},3000);return false}
+
+const SB=window.supabase.createClient("https://nxhvbvniwueaalzodvcn.supabase.co","eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im54aHZidm5pd3VlYWFsem9kdmNuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2NDEzMzYsImV4cCI6MjExMjIxNzMzNn0.TNhY6qbu3Ps5A7RY2hfecAE1X9nELQe3m9iK6CY6xKw");
+const DB={games:[],comments:[],users:[]};
+const get=k=>DB[k];
+async function setMe(ses){me=null;if(!ses)return;const r=await SB.from("profiles").select("username,is_admin").eq("id",ses.user.id).maybeSingle();if(r.data)me={id:ses.user.id,name:r.data.username,admin:r.data.is_admin}}
+async function load(){
+  try{
+    const [g,c]=await Promise.all([SB.from("games").select("*").order("created_at"),SB.from("comments").select("*").order("created_at")]);
+    if(g.error||c.error)throw (g.error||c.error);
+    DB.games=g.data.map(x=>({id:x.id,title:x.title,cat:x.cat,ver:x.ver,size:x.size,link:x.link,desc:x.descr,logo:x.logo,shots:x.shots||[],dl:x.dl}));
+    DB.comments=c.data.map(x=>({id:x.id,gid:x.game_id,by:x.username,text:x.text,t:x.created_at}));
+    DB.users=[];
+    if(me&&me.admin){const u=await SB.from("profiles").select("*").order("created_at");DB.users=(u.data||[]).filter(x=>!x.is_admin).map(x=>({id:x.id,name:x.username,t:x.created_at}))}
+  }catch(e){toast("Could not load data: "+(e.message||e))}
+}
+async function boot(){try{const r=await SB.auth.getSession();await setMe(r.data.session)}catch(e){}await load();R()}
+async function out(){await SB.auth.signOut();me=null;DB.users=[];go("home");toast("Logged out")}
+function count(id){const g=DB.games.find(x=>x.id===id);if(g)g.dl=(g.dl||0)+1;SB.rpc("increment_dl",{gid:id})}
+async function addC(gid){const t=$("#ct").value.trim();if(!t)return toast("Comment is empty");const r=await SB.from("comments").insert({game_id:gid,user_id:me.id,username:me.name,text:t});if(r.error)return toast(r.error.message);await load();R()}
+async function delC(id){const r=await SB.from("comments").delete().eq("id",id);if(r.error)return toast(r.error.message);await load();R()}
+async function doAuth(){
+  const u=$("#u").value.trim(),p=$("#p").value;if(!u||!p)return toast("Enter username and password");
+  if(!/^[A-Za-z0-9_]{3,20}$/.test(u))return toast("Username: 3-20 letters, numbers or _");
+  if(mode!=="login"&&p.length<6)return toast("Password needs 6+ characters");
+  const email=u.toLowerCase()+"@pardhanstore.app";
+  const r=mode==="login"?await SB.auth.signInWithPassword({email,password:p}):await SB.auth.signUp({email,password:p,options:{data:{username:u}}});
+  if(r.error)return toast(r.error.message.includes("Invalid login")?"Wrong username or password":r.error.message.includes("already")?"That username is taken":r.error.message);
+  if(!r.data.session)return toast("Turn off Confirm email in Supabase settings");
+  await setMe(r.data.session);if(!me)return toast("Profile missing, run the SQL setup");
+  await load();toast("Welcome "+me.name);go(me.admin?"admin":"home");
+}
+async function up(dataUrl){const blob=await (await fetch(dataUrl)).blob(),path=uid()+".jpg";const r=await SB.storage.from("game-images").upload(path,blob,{contentType:"image/jpeg"});if(r.error)throw r.error;return SB.storage.from("game-images").getPublicUrl(path).data.publicUrl}
+async function addG(){
+  const title=$("#gt").value.trim(),f=$("#gi").files[0];
+  if(!title||!f)return toast("Name and logo are required");
+  const link=$("#gl").value.trim();if(link&&!/^https:\/\//.test(link))return toast("Link must start with https://");
+  const btn=$("#sv");btn.disabled=true;btn.textContent="Uploading...";
+  try{
+    const lg=await shrink(f,512);if(!lg)throw new Error("Could not read the logo");
+    const logoUrl=await up(lg),shots=[];
+    for(const s of [...$("#gh").files].slice(0,6)){const d=await shrink(s,900);if(d)shots.push(await up(d))}
+    const r=await SB.from("games").insert({title,cat:$("#gc").value,ver:$("#gv").value.trim(),size:$("#gs").value.trim(),link,descr:$("#gd").value.trim(),logo:logoUrl,shots});
+    if(r.error)throw r.error;
+    toast("Game uploaded");tab="games";await load();
+  }catch(e){toast(e.message||"Upload failed")}
+  R();
+}
+async function delG(id,b){if(!sure("g"+id,b))return;const r=await SB.from("games").delete().eq("id",id);if(r.error)return toast(r.error.message);await load();R()}
+async function delU(id,b){if(!sure("u"+id,b))return;const r=await SB.rpc("admin_delete_user",{uid:id});if(r.error)return toast(r.error.message);await load();R()}
+function R(){
+  nav();const v=view.n;
+  $("#app").innerHTML=v==="game"?game():v==="auth"?auth():v==="admin"?admin():home();
+  if(v==="home"){$("#q").oninput=e=>{q=e.target.value;const p=e.target.selectionStart;R();$(".view").style.animation="none";const i=$("#q");i.focus();i.setSelectionRange(p,p)};$("#cat").onchange=e=>{cat=e.target.value;R()}}
+}
+R();boot();
+</script>
+</body>
+</html>
